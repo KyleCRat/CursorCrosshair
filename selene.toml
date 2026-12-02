@@ -1,0 +1,11 @@
+std = "wow"
+
+[lints]
+# WoW exposes named frames and other shared state through _G.
+global_usage = "allow"
+multiple_statements = "deny"
+
+[config]
+multiple_statements = { one_line_if = "allow" }
+# Nested widget methods can each have their own self receiver.
+shadowing = { ignore_pattern = "^(self$|_)" }

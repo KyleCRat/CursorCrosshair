@@ -1,0 +1,14 @@
+base: lua51
+globals:
+    C_Timer.After:
+        args:
+            - type: number
+            - type: function
+    CreateFrame:
+        any: true
+    GetCursorPosition:
+        args: []
+    UIParent:
+        any: true
+    hooksecurefunc:
+        any: true

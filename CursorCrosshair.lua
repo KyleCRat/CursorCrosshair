@@ -1,4 +1,4 @@
-local ADDON_NAME, CC = ...
+local _, CC = ...
 
 -------------------------------------------------------------------------------
 --- Setup
@@ -23,29 +23,28 @@ local x_offset = 1
 -------------------------------------------------------------------------------
 --- Functions
 
-function CC:UpdateCrosshair()
+function CC.UpdateCrosshair()
     local x, y = GetCursorPosition()
     local scale = UIParent:GetEffectiveScale()
 
     x = x / scale
     y = y / scale
 
-    local width  = screen_width
+    local width = screen_width
     local height = screen_height
 
     h_line:ClearAllPoints()
-    h_line:SetStartPoint("BOTTOMLEFT", 0,     y + y_offset)
-    h_line:SetEndPoint(  "BOTTOMLEFT", width, y + y_offset)
+    h_line:SetStartPoint("BOTTOMLEFT", 0, y + y_offset)
+    h_line:SetEndPoint("BOTTOMLEFT", width, y + y_offset)
 
     v_line:ClearAllPoints()
     v_line:SetStartPoint("BOTTOMLEFT", x + x_offset, 0)
-    v_line:SetEndPoint(  "BOTTOMLEFT", x + x_offset, height)
-
+    v_line:SetEndPoint("BOTTOMLEFT", x + x_offset, height)
 end
 
 local throttle_size_check = false
 
-function CC:GetScreenSize()
+function CC.GetScreenSize()
     if throttle_size_check then return end
     throttle_size_check = true
 
@@ -56,7 +55,7 @@ function CC:GetScreenSize()
     C_Timer.After(0.25, function()
         throttle_size_check = false
 
-        screen_width  = UIParent:GetWidth()
+        screen_width = UIParent:GetWidth()
         screen_height = UIParent:GetHeight()
     end)
 end
